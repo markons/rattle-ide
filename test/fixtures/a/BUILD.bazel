@@ -1,0 +1,3 @@
+rattle_library(
+    name = "a",
+)

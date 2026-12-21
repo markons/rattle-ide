@@ -1,0 +1,79 @@
+// SYNTAX TEST "source.rattle" "contracts, ghost items and prove!"
+
+#[total]
+// <- punctuation.definition.attribute.rattle
+//^^^^^ keyword.other.proof.rattle
+pub fn max(x: u8, y: u8) -> u8
+// <- storage.modifier.rattle
+//     ^^^ entity.name.function.rattle
+//            ^^ storage.type.primitive.rattle
+    ensures { result ≡ specs.larger x y }
+//  ^^^^^^^ keyword.other.contract.rattle
+//          ^ punctuation.section.contract.begin.rattle
+//            ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.embedded.block.antt
+//                   ^ keyword.operator.antt
+//                                      ^ punctuation.section.contract.end.rattle
+{
+    if x < y { y } else { x }
+//  ^^ keyword.control.rattle
+//                 ^^^^ keyword.control.rattle
+}
+
+fn write_all(mut bytes: &[u8]) -> Result<(), Errno>
+//                                ^^^^^^ entity.name.type.rattle
+always io { specs.Own specs.Copying io.log }
+// <- keyword.other.contract.rattle
+//     ^^ variable.parameter.contract.rattle
+ensures io { elim result [ Ok _ ↦ specs.Behind io.new [] | Err _ ↦ specs.HasFailed io.new ] }
+//           ^^^^ keyword.control.antt
+//                              ^ keyword.operator.antt
+{
+    let written = io::write(OUTPUT, bytes)?;
+//  ^^^ storage.type.rattle
+//                ^^ - entity.name.type.rattle
+//                                        ^ keyword.operator.question.rattle
+    Ok(())
+}
+
+pub struct Even {
+//         ^^^^ entity.name.type.rattle
+    n: u8,
+    ghost even: { n % 2 ≡ 0 },
+//  ^^^^^ keyword.other.ghost.rattle
+//        ^^^^ variable.other.member.ghost.rattle
+//               ^^^^^^^^^^^ meta.embedded.block.antt
+//                    ^ constant.numeric.antt
+}
+
+impl Model for Even {
+    ghost Value = { ℕ };
+//  ^^^^^ keyword.other.ghost.rattle
+//                  ^ entity.name.type.antt
+    ghost Even = { λ n. n };
+//                 ^ keyword.control.antt
+}
+
+ghost { from Rattle.syntax.specs.Tokens use word_token };
+// <- keyword.other.ghost.rattle
+//      ^^^^ keyword.control.antt
+//                                      ^^^ keyword.control.antt
+
+fn f(a: u8, b: u8) {
+    prove! { left + right < 256 };
+//  ^^^^^^ keyword.other.prove.rattle
+//           ^^^^^^^^^^^^^^^^^^ meta.embedded.block.antt
+    let next = |n: u8| -> u8 requires { n < 9 } ensures { result ≡ n + 1 } { n + 1 };
+//                           ^^^^^^^^ keyword.other.contract.rattle
+//                                              ^^^^^^^ keyword.other.contract.rattle
+//                                                                         ^^^^^^^^^ - meta.embedded.block.antt
+    let c = 'x';
+//          ^^^ string.quoted.single.char.rattle
+}
+
+fn at<'a>(&'a self) -> &'a T
+//     ^ entity.name.type.lifetime.rattle
+    requires { record { f = { x } } ≡ y }
+//                                  ^ keyword.operator.antt
+//                                      ^ punctuation.section.contract.end.rattle
+{ unsafe { &*self.buffer.as_ptr().add(index) } }
+//^^^^^^ storage.modifier.rattle

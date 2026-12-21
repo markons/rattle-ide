@@ -1,0 +1,11 @@
+Rattle IDE
+
+This product includes syntaxes/antt.tmLanguage.json, copied without changes from
+https://github.com/anthropics/rattle (antt/editors/antt.tmLanguage.json, commit 3237c14),
+Copyright 2026 Anthropic PBC, licensed under the Apache License, Version 2.0.
+
+test/grammar/cat.rt is copied without changes from rattle/tests/programs/cat/src/main.rt in the
+same repository and commit, Copyright 2026 Anthropic PBC, Apache License 2.0.
+
+The Rattle keyword list and contract clause names in syntaxes/rattle.tmLanguage.json follow
+rattle/compiler/syntax/src/keyword.rt and the parser in the same repository.

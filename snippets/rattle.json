@@ -1,0 +1,73 @@
+{
+  "Total function with a contract": {
+    "prefix": ["fnt", "total"],
+    "body": [
+      "#[total]",
+      "pub fn ${1:name}(${2:x: u8}) -> ${3:u8}",
+      "    ensures { result ≡ ${4:specs.spec x} }",
+      "{",
+      "    $0",
+      "}"
+    ],
+    "description": "A #[total] function with an ensures clause"
+  },
+  "Function with requires and ensures": {
+    "prefix": ["fnc", "contract"],
+    "body": [
+      "pub fn ${1:name}(${2:&self, index: usize}) -> ${3:&T}",
+      "    requires { ${4:index < length self.now} }",
+      "    ensures { ${5:specs.IsAt self.now index result.now} }",
+      "{",
+      "    $0",
+      "}"
+    ]
+  },
+  "Never-panicking main": {
+    "prefix": "mainnp",
+    "body": [
+      "#[never_panics]",
+      "fn main() -> u8",
+      "always io { ${1:specs.Own specs.Copying io.log} }",
+      "ensures io { specs.Exits result (specs.all_calls io.log) }",
+      "{",
+      "    $0",
+      "    0",
+      "}"
+    ]
+  },
+  "Struct with an invariant": {
+    "prefix": ["structg", "invariant"],
+    "body": [
+      "#[derive(Drop)]",
+      "pub struct ${1:Name} {",
+      "    ${2:n}: ${3:u8},",
+      "    ghost ${4:inv}: { ${5:n % 2 ≡ 0} },",
+      "}"
+    ]
+  },
+  "Model implementation": {
+    "prefix": "model",
+    "body": [
+      "impl Model for ${1:Name} {",
+      "    ghost Value = { ${2:ℕ} };",
+      "    ghost $1 = { λ ${3:n}. ${4:n} };",
+      "}"
+    ]
+  },
+  "Mutable-borrow contract": {
+    "prefix": "ensmut",
+    "body": ["ensures { self.new ≡ ${1:self.old ++ [ value ]} }"]
+  },
+  "Proof obligation in a body": {
+    "prefix": "prove",
+    "body": ["prove! { ${1:left + right < 256} };"]
+  },
+  "Ghost import block": {
+    "prefix": "ghostuse",
+    "body": ["ghost { from ${1:Rattle.crate.specs} use ${2:name} };"]
+  },
+  "Rust dialect file": {
+    "prefix": "dialect",
+    "body": ["#![dialect(Rust)]", ""]
+  }
+}

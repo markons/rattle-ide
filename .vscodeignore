@@ -1,0 +1,6 @@
+test/**
+docs/**
+.gitignore
+*.vsix
+node_modules/.bin/**
+node_modules/vscode-tmgrammar-test/**

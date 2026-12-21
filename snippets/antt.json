@@ -1,0 +1,42 @@
+{
+  "Spec abbreviation": {
+    "prefix": ["abbrev", "spec"],
+    "body": [
+      "abbrev pub ${1:name} : ${2:ℕ → ℕ → ℕ}",
+      "$1 ${3:x y} = ${0:cond (ltb x y) y x}"
+    ]
+  },
+  "Proof record for a function": {
+    "prefix": ["proof", "needs"],
+    "body": [
+      "pub ${1:fn_name} {𝓁} : needs.$1-needs {𝓁}",
+      "$1 = record { returns = λ known. ${0:?} }"
+    ]
+  },
+  "Loop invariant": {
+    "prefix": "invariant",
+    "body": [
+      "${1:fn_name} = record {",
+      "  loop-${2:x} = λ now. ${0:?};",
+      "}"
+    ]
+  },
+  "Proofs module header": {
+    "prefix": "proofs",
+    "body": [
+      "from RattleGenerated.Prelude use ThisTarget",
+      "mod proofs ⦃this_target : ThisTarget⦄ where",
+      "",
+      "use Rattle.${1:crate}.needs as needs",
+      "$0"
+    ]
+  },
+  "Elimination": {
+    "prefix": "elim",
+    "body": ["elim ${1:result} [ ${2:Ok _} ↦ ${3:?} | ${4:Err _} ↦ ${5:?} ]"]
+  },
+  "Hole with probe": {
+    "prefix": "probe",
+    "body": ["{! ${1:e} !}"]
+  }
+}

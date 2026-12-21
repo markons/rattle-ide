@@ -1,0 +1,149 @@
+{
+  "name": "rattle-ide",
+  "displayName": "Rattle IDE",
+  "description": "Editor support for Rattle (.rt) and AnTT (.antt): a language server with outline, go to definition, hover and links between functions and their proofs; highlighting with AnTT inside contracts; Unicode symbol input; snippets; build, check and format commands.",
+  "version": "0.2.0",
+  "publisher": "markons",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "languages": [
+      {
+        "id": "rattle",
+        "aliases": [
+          "Rattle",
+          "rattle"
+        ],
+        "extensions": [
+          ".rt"
+        ],
+        "configuration": "./language-configuration.rattle.json"
+      },
+      {
+        "id": "antt",
+        "aliases": [
+          "AnTT",
+          "antt"
+        ],
+        "extensions": [
+          ".antt"
+        ],
+        "configuration": "./language-configuration.antt.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "rattle",
+        "scopeName": "source.rattle",
+        "path": "./syntaxes/rattle.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.antt": "antt"
+        }
+      },
+      {
+        "language": "antt",
+        "scopeName": "source.antt",
+        "path": "./syntaxes/antt.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "rattle",
+        "path": "./snippets/rattle.json"
+      },
+      {
+        "language": "antt",
+        "path": "./snippets/antt.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "rattle.buildUnproved",
+        "title": "Build without proofs",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.check",
+        "title": "Check proofs of this crate",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.formatFile",
+        "title": "Format this file",
+        "category": "Rattle"
+      },
+      {
+        "command": "rattle.insertSymbol",
+        "title": "Insert symbol…",
+        "category": "Rattle"
+      }
+    ],
+    "configuration": {
+      "title": "Rattle",
+      "properties": {
+        "rattle.languageServer.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run the Rattle language server (outline, go to definition, hover, proof links, diagnostics). Reload the window after changing this."
+        },
+        "rattle.input.autoReplace": {
+          "type": "boolean",
+          "default": true,
+          "description": "Replace abbreviations such as \\to, \\== and \\N with →, ≡ and ℕ as you type."
+        },
+        "rattle.useWsl": {
+          "type": "boolean",
+          "default": true,
+          "description": "On Windows, run Rattle commands inside WSL, since Rattle only runs on x86-64 Linux."
+        },
+        "rattle.wslDistro": {
+          "type": "string",
+          "default": "",
+          "description": "WSL distribution to use. Empty means the default distribution."
+        },
+        "rattle.repoRoot": {
+          "type": "string",
+          "default": "",
+          "description": "Linux path of your Rattle checkout (the folder that holds MODULE.bazel for rattle/), such as /home/me/rattle/rattle. Used for the format command."
+        },
+        "rattle.buildCommand": {
+          "type": "string",
+          "default": "rattle build --unproved --watch --crate-name ${name} --output ${packageDir}/${name}.out ${name}=${root}",
+          "markdownDescription": "Command for **Rattle: Build without proofs**, run in the crate's Bazel workspace. Placeholders: `${name}`, `${label}`, `${root}`, `${packageDir}`, `${file}`. Add dependencies as `${name}=${root},DEP` when the crate needs them."
+        },
+        "rattle.checkCommand": {
+          "type": "string",
+          "default": "bazel run ${label}.dev",
+          "markdownDescription": "Command for **Rattle: Check proofs of this crate**. The GUIDE's incremental check is `bazel run //PACKAGE:NAME.dev`."
+        },
+        "rattle.formatCommand": {
+          "type": "string",
+          "default": "bazel run //tools/format/cli:rattle_format -- ${file}",
+          "markdownDescription": "Command for **Rattle: Format this file**, run in `rattle.repoRoot` (or the file's workspace)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/abbrev.test.js test/paths.test.js test/index.test.js test/server.test.js",
+    "test:grammar": "vscode-tmgrammar-test -g syntaxes/antt.tmLanguage.json -g syntaxes/rattle.tmLanguage.json \"test/grammar/*.test.rt\"",
+    "test:corpus": "node test/corpus.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "vscode-tmgrammar-test": "0.1.3"
+  },
+  "dependencies": {
+    "vscode-languageclient": "9.0.1",
+    "vscode-languageserver": "9.0.1",
+    "vscode-languageserver-textdocument": "1.0.12"
+  }
+}
