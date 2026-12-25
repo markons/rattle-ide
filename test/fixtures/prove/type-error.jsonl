@@ -1,0 +1,2 @@
+{"reason":"error","version":1,"id":0,"kind":"error","severity":"error","code":null,"crate":"ty","message":"expected `u8`, found `&str`","file":"src/main.rt","line":14,"column":55,"rendered":"error: expected `u8`, found `&str`\n  --> src/main.rt:14:55\n   |\n14 |     println!(\"Hello, Rattle! Twice 21 is {}.\", double(\"no\"));\n   |                                                       ^^^^\n"}
+{"reason":"prove-finished","version":1,"verdict":"refused","exit_status":101,"goals":0,"errors":1,"message":null}

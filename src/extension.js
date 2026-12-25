@@ -4,6 +4,8 @@ const fs = require('fs');
 const { SYMBOLS } = require('./symbols');
 const { afterTyping, abbrevBefore, candidates } = require('./abbrev');
 const { toWslPath, shQuote, findCrate, fillTemplate } = require('./paths');
+const { findPackage } = require('./prove');
+const { registerProve } = require('./prove-command');
 
 const path = require('path');
 
@@ -38,6 +40,7 @@ function explainNoProof(key) {
 
 function activate(context) {
   startLanguageServer(context);
+  registerProve(context);
   context.subscriptions.push(
     vscode.commands.registerCommand('rattle.openLocation', openLocation),
     vscode.commands.registerCommand('rattle.explainNoProof', explainNoProof),
@@ -123,6 +126,10 @@ async function runCrateCommand(kind) {
   const onWindows = process.platform === 'win32' && cfg.get('useWsl', true);
   const conv = (p) => (p && onWindows ? toWslPath(p) : p);
 
+  if (!crate && kind === 'check' && findPackage(file, fs.existsSync)) {
+    await vscode.commands.executeCommand('rattle.prove');
+    return;
+  }
   if (!crate && kind !== 'format') {
     vscode.window.showErrorMessage('No BUILD.bazel with a MODULE.bazel above it was found for this file.');
     return;

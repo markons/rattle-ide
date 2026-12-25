@@ -1,0 +1,1 @@
+{"reason":"prove-finished","version":1,"verdict":"failed","exit_status":1,"goals":0,"errors":0,"message":"cargo rattle: /tmp/man/Rattle.json is not readable: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)"}

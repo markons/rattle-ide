@@ -87,7 +87,7 @@ connection.onInitialize(() => ({
     hoverProvider: true,
     codeLensProvider: { resolveProvider: false },
   },
-  serverInfo: { name: 'rattle-ide', version: '0.2.0' },
+  serverInfo: { name: 'rattle-ide', version: '0.3.0' },
 }));
 
 let pending = new Map();

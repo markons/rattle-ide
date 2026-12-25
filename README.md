@@ -17,8 +17,13 @@ This is an unofficial project. Rattle itself is an unmaintained research preview
 - **Highlighting for `.antt` files**, using the official AnTT grammar from `antt/editors/`.
 - **Symbol input.** Type `\to`, `\==`, `\N`, `\mapsto`, `\lambda` or `\x` and a space, and they become `→ ≡ ℕ ↦ λ ×`. Typing `\` also lists every symbol, and **Rattle: Insert symbol…** opens a searchable list. The AnTT primer notes that `→ λ × ≡ ↦ 𝕀` have no ASCII spelling.
 - **Snippets** for total functions with contracts, structs with ghost invariants, `impl Model`, `prove!`, proof records, loop invariants, `elim` and holes.
+- **Rattle: Prove this package** runs `cargo-rattle prove` on the package (the folder with `Rattle.json`) that the open file belongs to.
+  - Broken promises and compile errors appear in the Problems panel. A broken promise is marked where it fails, with the values that break it when the prover gives them.
+  - The status bar says `proved` only for the text that was proved, and changes as soon as you edit it.
+  - **Rattle: Show the last prove output** has the known facts and a proof skeleton for each open goal.
+  - It needs [rattle-foundation's build](https://github.com/rattle-foundation/rattle) in `~/.rattle` or on `PATH`, in WSL on Windows. Set `rattle.wslDistro` if that isn't your default distribution.
 - **Commands**, run in WSL on Windows because Rattle runs only on x86-64 Linux:
-  - **Rattle: Check proofs of this crate** runs `bazel run //PACKAGE:NAME.dev` (the GUIDE's incremental check) in the crate's Bazel workspace.
+  - **Rattle: Check proofs of this crate** runs `bazel run //PACKAGE:NAME.dev` (the GUIDE's incremental check) in the crate's Bazel workspace. For a package with `Rattle.json` and no Bazel it does the same as **Prove this package**.
   - **Rattle: Build without proofs** runs `rattle build --unproved --watch …`. Change `rattle.buildCommand` to add dependencies.
   - **Rattle: Format this file** runs the repository's formatter, `//tools/format/cli:rattle_format`.
 
@@ -26,7 +31,7 @@ This is an unofficial project. Rattle itself is an unmaintained research preview
 
 ```
 npm run package
-code --install-extension rattle-ide-0.1.0.vsix
+code --install-extension rattle-ide-0.3.0.vsix
 ```
 
 ## Other editors (RustRover, Neovim, …)
@@ -50,6 +55,7 @@ In RustRover or another JetBrains IDE, install the LSP4IJ plugin, add a new lang
 ## Tests
 
 - `npm test`: unit tests, and an end-to-end test that starts the language server over stdio on the sample crate in `test/fixtures/a`.
+- `npm run test:vscode`: proves a real package inside a real VS Code window with a temporary profile. Set `VSCODE` to the path of `Code.exe` and, if needed, `RATTLE_DISTRO`, and `RATTLE_NO_DISTRO` to a distribution without cargo-rattle.
 - `node test/corpus-index.js PATH_TO_RATTLE_CHECKOUT`: runs the indexers over the whole repository and reports false alarms, proof-link coverage and unresolved `specs.` names.
 - `npm run test:grammar`: scope assertions in `test/grammar/*.test.rt`.
 - `npm run test:corpus -- PATH_TO_RATTLE_CHECKOUT`: tokenizes every `.rt` file in the repository and reports any file where a contract, ghost item or comment fails to close. At upstream commit 3237c14, 8,001 of 8,002 files pass. The one exception is a deliberately malformed error test.
@@ -58,7 +64,7 @@ In RustRover or another JetBrains IDE, install the LSP4IJ plugin, add a new lang
 
 - Type-aware features (completion of methods, types on hover): these need the Rattle compiler.
 - Connecting AnTT's own language server (`antt lsp`, built in WSL) and Agda-style goal display for holes; see `docs/antt-lsp-on-windows.md`.
-- Turning build and check output into Problems-panel entries.
+- Quick fixes that insert the proof skeletons, and Problems-panel entries for the Bazel commands.
 
 ## License
 
