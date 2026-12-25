@@ -6,6 +6,7 @@ const { afterTyping, abbrevBefore, candidates } = require('./abbrev');
 const { toWslPath, shQuote, findCrate, fillTemplate } = require('./paths');
 const { findPackage } = require('./prove');
 const { registerProve } = require('./prove-command');
+const { registerRun } = require('./run-command');
 
 const path = require('path');
 
@@ -41,6 +42,7 @@ function explainNoProof(key) {
 function activate(context) {
   startLanguageServer(context);
   registerProve(context);
+  registerRun(context);
   context.subscriptions.push(
     vscode.commands.registerCommand('rattle.openLocation', openLocation),
     vscode.commands.registerCommand('rattle.explainNoProof', explainNoProof),

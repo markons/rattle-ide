@@ -1,6 +1,7 @@
 'use strict';
-// Runs suite.js inside a real VS Code with a profile of its own, against real proofs.
-// Usage: npm run test:vscode   (VSCODE = path of Code.exe, RATTLE_DISTRO = WSL distribution with cargo-rattle)
+// Runs suite.js (real proofs) or, with the argument suite-run.js, "Run this file" (the real rattle-run)
+// inside a real VS Code with a profile of its own.
+// Usage: npm run test:vscode, npm run test:vscode:run   (VSCODE = path of Code.exe, RATTLE_DISTRO = WSL distribution with cargo-rattle)
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -17,7 +18,7 @@ fs.writeFileSync(path.join(tmp, 'user', 'User', 'settings.json'), JSON.stringify
 const env = { ...process.env, RATTLE_TEST_PACKAGE: pkg, RATTLE_TEST_RESULT: result };
 delete env.ELECTRON_RUN_AS_NODE;
 const r = spawnSync(code, [
-  `--extensionDevelopmentPath=${repo}`, `--extensionTestsPath=${path.join(__dirname, 'suite.js')}`,
+  `--extensionDevelopmentPath=${repo}`, `--extensionTestsPath=${path.join(__dirname, process.argv[2] || 'suite.js')}`,
   `--user-data-dir=${path.join(tmp, 'user')}`, `--extensions-dir=${path.join(tmp, 'ext')}`,
   '--disable-workspace-trust', '--skip-welcome', '--skip-release-notes', '--disable-gpu', pkg,
 ], { env, timeout: 280000, encoding: 'utf8' });

@@ -22,6 +22,10 @@ This is an unofficial project. Rattle itself is an unmaintained research preview
   - The status bar says `proved` only for the text that was proved, and changes as soon as you edit it.
   - **Rattle: Show the last prove output** has the known facts and a proof skeleton for each open goal.
   - It needs [rattle-foundation's build](https://github.com/rattle-foundation/rattle) in `~/.rattle` or on `PATH`, in WSL on Windows. Set `rattle.wslDistro` if that isn't your default distribution.
+- **Rattle: Run this file** (the ▶ button at the top right of a `.rt` file, on Windows) compiles the program to a native `.exe` and runs it in the terminal.
+  - A file in the `src/` of a crate with `src/main.rt` runs the whole crate; any other file runs by itself. Unsaved changes are saved first.
+  - It doesn't check contracts. Use **Prove this package** for that.
+  - It needs the native Windows toolchain [Rattle-Wins-11](https://github.com/dreman1166-maker/Rattle-Wins-11), not WSL. Set `rattle.windowsToolchain` if it isn't on `PATH` or in its usual folder.
 - **Commands**, run in WSL on Windows because Rattle runs only on x86-64 Linux:
   - **Rattle: Check proofs of this crate** runs `bazel run //PACKAGE:NAME.dev` (the GUIDE's incremental check) in the crate's Bazel workspace. For a package with `Rattle.json` and no Bazel it does the same as **Prove this package**.
   - **Rattle: Build without proofs** runs `rattle build --unproved --watch …`. Change `rattle.buildCommand` to add dependencies.
@@ -31,7 +35,7 @@ This is an unofficial project. Rattle itself is an unmaintained research preview
 
 ```
 npm run package
-code --install-extension rattle-ide-0.3.0.vsix
+code --install-extension rattle-ide-0.4.0.vsix
 ```
 
 ## Other editors (RustRover, Neovim, …)
@@ -48,6 +52,7 @@ In RustRover or another JetBrains IDE, install the LSP4IJ plugin, add a new lang
 
 - `rattle.languageServer.enabled`: turn the language server on or off (reload the window after changing it).
 - `rattle.input.autoReplace`: turn symbol replacement on or off.
+- `rattle.windowsToolchain`: the folder of the native Windows toolchain, for **Run this file**.
 - `rattle.useWsl`, `rattle.wslDistro`: where commands run on Windows.
 - `rattle.repoRoot`: the Linux path of your Rattle checkout, for formatting files outside it.
 - `rattle.buildCommand`, `rattle.checkCommand`, `rattle.formatCommand`: command templates with `${name}`, `${label}`, `${root}`, `${packageDir}` and `${file}`.
@@ -56,6 +61,7 @@ In RustRover or another JetBrains IDE, install the LSP4IJ plugin, add a new lang
 
 - `npm test`: unit tests, and an end-to-end test that starts the language server over stdio on the sample crate in `test/fixtures/a`.
 - `npm run test:vscode`: proves a real package inside a real VS Code window with a temporary profile. Set `VSCODE` to the path of `Code.exe` and, if needed, `RATTLE_DISTRO`, and `RATTLE_NO_DISTRO` to a distribution without cargo-rattle.
+- `npm run test:vscode:run`: the same for **Run this file**, on Windows with the native toolchain. It also uses `VSCODE`.
 - `node test/corpus-index.js PATH_TO_RATTLE_CHECKOUT`: runs the indexers over the whole repository and reports false alarms, proof-link coverage and unresolved `specs.` names.
 - `npm run test:grammar`: scope assertions in `test/grammar/*.test.rt`.
 - `npm run test:corpus -- PATH_TO_RATTLE_CHECKOUT`: tokenizes every `.rt` file in the repository and reports any file where a contract, ghost item or comment fails to close. At upstream commit 3237c14, 8,001 of 8,002 files pass. The one exception is a deliberately malformed error test.

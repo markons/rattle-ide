@@ -2,7 +2,7 @@
   "name": "rattle-ide",
   "displayName": "Rattle IDE",
   "description": "Editor support for Rattle (.rt) and AnTT (.antt): a language server with outline, go to definition, hover and links between functions and their proofs; highlighting with AnTT inside contracts; Unicode symbol input; snippets; a prove command with results in the Problems panel; build, check and format commands.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "markons",
   "license": "Apache-2.0",
   "engines": {
@@ -66,6 +66,12 @@
     ],
     "commands": [
       {
+        "command": "rattle.runFile",
+        "title": "Run this file",
+        "category": "Rattle",
+        "icon": "$(play)"
+      },
+      {
         "command": "rattle.prove",
         "title": "Prove this package",
         "category": "Rattle"
@@ -96,6 +102,35 @@
         "category": "Rattle"
       }
     ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "rattle.runFile",
+          "when": "resourceLangId == rattle && resourceScheme == file && isWindows",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "rattle.runFile",
+          "when": "isWindows"
+        }
+      ]
+    },
+    "taskDefinitions": [
+      {
+        "type": "rattle-run",
+        "required": [
+          "target"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "The .rt file or the crate's folder to run."
+          }
+        }
+      }
+    ],
     "configuration": {
       "title": "Rattle",
       "properties": {
@@ -108,6 +143,12 @@
           "type": "boolean",
           "default": true,
           "description": "Replace abbreviations such as \\to, \\== and \\N with →, ≡ and ℕ as you type."
+        },
+        "rattle.windowsToolchain": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Folder of the native Windows toolchain (rattle-win), used by **Rattle: Run this file**. Empty means: look on `PATH`, then in `%LOCALAPPDATA%\\Programs\\rattle-win`."
         },
         "rattle.useWsl": {
           "type": "boolean",
@@ -143,8 +184,9 @@
     }
   },
   "scripts": {
-    "test": "node --test test/abbrev.test.js test/paths.test.js test/index.test.js test/server.test.js test/prove.test.js test/prove-command.test.js",
+    "test": "node --test test/abbrev.test.js test/paths.test.js test/index.test.js test/server.test.js test/prove.test.js test/prove-command.test.js test/run.test.js",
     "test:vscode": "node test/vscode/run.js",
+    "test:vscode:run": "node test/vscode/run.js suite-run.js",
     "test:grammar": "vscode-tmgrammar-test -g syntaxes/antt.tmLanguage.json -g syntaxes/rattle.tmLanguage.json \"test/grammar/*.test.rt\"",
     "test:corpus": "node test/corpus.js",
     "package": "vsce package"
