@@ -1,0 +1,12 @@
+{
+  "name": "rattle_hello",
+  "version": "0.1.0",
+  "crates": {
+    "rattle_hello": {
+      "path": ".",
+      "deps": [
+        "std"
+      ]
+    }
+  }
+}

@@ -4,3 +4,4 @@ docs/**
 *.vsix
 node_modules/.bin/**
 node_modules/vscode-tmgrammar-test/**
+examples/**

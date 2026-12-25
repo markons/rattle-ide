@@ -1,0 +1,16 @@
+//! Calls the functions of the sample crate `a` and prints what they return.
+
+/// `main` prints, so it has to be unconfined: it can't be total or have an `ensures`.
+#[unconfined]
+fn main() -> u8 {
+    let x: u8 = 7;
+    let y: u8 = 3;
+
+    println!("max({x}, {y}) = {}", a::max(x, y));
+    println!("min({x}, {y}) = {}", a::min(x, y));
+
+    let (low, high) = a::both(x, y);
+    println!("both({x}, {y}) = ({low}, {high})");
+
+    0
+}

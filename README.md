@@ -38,6 +38,15 @@ npm run package
 code --install-extension rattle-ide-0.4.0.vsix
 ```
 
+## Samples
+
+- `examples/rattle_hello`: a small package with a contract. Open `src/main.rt` and click ▶ to run it, or use **Prove this package**.
+- `test/fixtures/demo`: a program that uses the library crate `test/fixtures/a`. The ▶ button doesn't pass libraries yet, so run it on Windows from `test/fixtures`:
+
+  ```
+  rattle-run --dep a=a\src\lib.rt demo
+  ```
+
 ## Other editors (RustRover, Neovim, …)
 
 The language server speaks standard LSP over stdio and needs only Node.js:
